@@ -14,10 +14,11 @@ class BaseQuizQuestion(BaseModel):
     explanation: str = Field(..., description="Explanation of why the answer is correct.")
 
 class MultipleChoiceQuestionsGenerated(BaseQuizQuestion):
+    type: QuizType = Field(default=QuizType.MULTIPLE_CHOICE.value, description="The type of quiz question.")
     choices: Dict[str, str] = Field(..., description="List of options for the quiz question.")
 
 class TrueFalseQuestionGenerated(BaseQuizQuestion):
-    pass
+    type: QuizType = Field(default=QuizType.TRUE_FALSE.value, description="The type of quiz question.")
 
 class QuizGenerationResponse(BaseModel):
     quiz: BaseQuizQuestion

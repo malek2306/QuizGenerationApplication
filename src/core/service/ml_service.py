@@ -113,6 +113,14 @@ class T5QuizGenerator:
             pattern = rf'{option}\.\s*(.*?)(?=\s+[A-D]\.| Answer:|$)'
             choices[option] = self._extract_match(pattern, generated_text)
         answer = self._extract_match(r'Answer:\s*([A-D])', generated_text)
+        if answer.lower() == 'a':
+            answer = choices.get('A', '')
+        elif answer.lower() == 'b':
+            answer = choices.get('B', '')
+        elif answer.lower() == 'c':
+            answer = choices.get('C', '')
+        elif answer.lower() == 'd':
+            answer = choices.get('D', '')
         explanation = self._extract_match(r'Explanation:\s*(.*)', generated_text)
 
         return MultipleChoiceQuestionsGenerated(
