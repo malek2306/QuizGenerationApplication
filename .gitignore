@@ -6,6 +6,7 @@
 *.ipr
 
 ### NetBeans ###
+ml_models/
 /nbproject/private/
 /nbbuild/
 /dist/
