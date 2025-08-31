@@ -9,14 +9,7 @@ class Settings(BaseSettings):
     model_checkpoint_path: str = Field(alias="MODEL_CHECKPOINT_PATH",
                                        default="ml_models/flan_t5_v2_fine_tuned/checkpoint-6410")
     model_onnx_path: str = Field(alias="MODEL_ONNX_PATH", default="ml_models/t5_onnx")
-
     log_level: str = "debug"
-    ALLOWED_CORS_ORIGINS: set = [
-        "localhost",
-        "127.0.0.1",
-        "host.docker.internal",
-        "testserver",
-    ]
 
 @lru_cache(maxsize=1)
 def get_settings():

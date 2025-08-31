@@ -23,8 +23,6 @@ class T5QuizGenerator:
     def load_model(self):
         """Loads the ONNX model and tokenizer."""
         onnx_path = self.settings.model_onnx_path
-        checkpoint_path = self.settings.model_checkpoint_path
-
         logging.info(f"Attempting to load ONNX model from {onnx_path}")
 
         if not os.path.exists(onnx_path):
@@ -108,6 +106,8 @@ class T5QuizGenerator:
         :return:
         """
         question = self._extract_match(r'Question:\s*(.*?)(?=\s+[A-D]\.)', generated_text)
+        question += ' ?' if question and not question.strip().endswith('?') else ''
+
         choices = {}
         for option in ['A', 'B', 'C', 'D']:
             pattern = rf'{option}\.\s*(.*?)(?=\s+[A-D]\.| Answer:|$)'
@@ -123,6 +123,9 @@ class T5QuizGenerator:
 
     def _postprocess_true_false(self, generated_text: str) -> TrueFalseQuestionGenerated:
         question = self._extract_match(r'Question:\s*(.*?)(?=\s*Answer:)', generated_text, flags=re.DOTALL)
+        if question:
+            question = re.sub(r'\s*\.?\s*A\.\s*True\s*B\.\s*False\s*$', '', question, flags=re.IGNORECASE)
+        question += ' ?' if question and not question.strip().endswith('?') else ''
         answer = self._extract_match(r'Answer:\s*([AB])', generated_text)
         if answer == 'A':
             answer = 'True'
